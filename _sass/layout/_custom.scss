@@ -79,7 +79,7 @@ img { max-width: 100%; }
   background: var(--global-accent-gradient); color: #fff; pointer-events: auto; cursor: pointer;
   &:hover { color: #fff; opacity: 0.92; }
 }
-.masthead__menu-item--lg.selected a { background: transparent; }
+.masthead__menu-item--lg.selected a { background: transparent; color: var(--global-masthead-link-color); }
 .brand-mark {
   display: inline-grid; place-items: center; flex: none;
   width: 2.1rem; height: 2.1rem; border-radius: 0.65rem;
