@@ -1,26 +1,9 @@
-/* Site enhancements: reading progress, scroll reveal, back-to-top,
+/* Site enhancements: scroll reveal, back-to-top,
    theme-toggle a11y sync, and publication search/filter.
    Progressive enhancement only — the page is fully readable without this file. */
 (function () {
   "use strict";
   var prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  /* --- Reading progress bar --- */
-  var bar = document.getElementById("scroll-progress-bar");
-  if (bar && !prefersReduced) {
-    var ticking = false;
-    var updateProgress = function () {
-      var doc = document.documentElement;
-      var max = doc.scrollHeight - window.innerHeight;
-      var pct = max > 0 ? (window.scrollY / max) * 100 : 0;
-      bar.style.width = pct.toFixed(2) + "%";
-      ticking = false;
-    };
-    window.addEventListener("scroll", function () {
-      if (!ticking) { ticking = true; window.requestAnimationFrame(updateProgress); }
-    }, { passive: true });
-    updateProgress();
-  }
 
   /* --- Scroll reveal for major blocks --- */
   if (!prefersReduced && "IntersectionObserver" in window) {

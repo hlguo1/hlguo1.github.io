@@ -28,14 +28,12 @@ redirect_from:
   </div>
   <div class="hero__photo">
     <figure class="hero-card">
-      <img src="/images/photo1.jpg" alt="Portrait of Haolin Guo" width="600" height="600" fetchpriority="high" decoding="async">
+      <img src="/images/photo1.jpg" alt="Portrait of Haolin Guo" width="584" height="730" fetchpriority="high" decoding="async">
       <figcaption>
         <strong>Haolin Guo</strong>
         <span>Meta AI post-training · Columbia University ’25</span>
       </figcaption>
     </figure>
-    <p class="hero-chip hero-chip--a"><i class="fa-solid fa-microchip" aria-hidden="true"></i> Muse Spark 1.1–1.3 · Muse Glimmer</p>
-    <p class="hero-chip hero-chip--b"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> B.A. Computer Science, Columbia</p>
   </div>
 </section>
 
@@ -76,28 +74,36 @@ redirect_from:
   <ol class="timeline">
     <li class="timeline__item">
       <p class="timeline__date">Feb 2026 — Present</p>
-      <h3>Software Engineer, Meta Platforms, Inc. <span class="timeline__place">Menlo Park, CA</span></h3>
-      <ul>
-        <li>Key contributor to Meta AI flagship models: <strong>Muse Spark 1.1, 1.2, 1.3</strong> and <strong>Muse Glimmer</strong>.</li>
-        <li><strong>Lead, Recursive Self-Improvement pipeline</strong> for post-training synthetic data — generating long-horizon coding data whose quality can be verified.</li>
-        <li>RL data generation for <strong>AI for Science (AI4S)</strong>: training data grounding LLMs in natural-science and engineering reasoning.</li>
-        <li>Evaluation frameworks for LLM coding capability and post-training data quality — the measurement layer that makes reliability legible.</li>
-      </ul>
+      <div class="timeline__body">
+        <h3>Software Engineer, Meta Platforms, Inc. <span class="timeline__place">Menlo Park, CA</span></h3>
+        <ul>
+          <li>Key contributor to Meta AI flagship models: <strong>Muse Spark 1.1, 1.2, 1.3</strong> and <strong>Muse Glimmer</strong>.</li>
+          <li><strong>Lead, Recursive Self-Improvement pipeline</strong> for post-training synthetic data — generating long-horizon coding data whose quality can be verified.</li>
+          <li>RL data generation for <strong>AI for Science (AI4S)</strong>: training data grounding LLMs in natural-science and engineering reasoning.</li>
+          <li>Evaluation frameworks for LLM coding capability and post-training data quality — the measurement layer that makes reliability legible.</li>
+        </ul>
+      </div>
     </li>
     <li class="timeline__item">
       <p class="timeline__date">Summer 2025</p>
-      <h3>Software Engineer Intern, Meta — Enterprise Infrastructure</h3>
-      <p>Lead-engagement infrastructure for Meta Business Suite; real-time commerce for global SMBs.</p>
+      <div class="timeline__body">
+        <h3>Software Engineer Intern, Meta — Enterprise Infrastructure</h3>
+        <p>Lead-engagement infrastructure for Meta Business Suite; real-time commerce for global SMBs.</p>
+      </div>
     </li>
     <li class="timeline__item">
       <p class="timeline__date">Summer 2024</p>
-      <h3>Software Engineer Intern, Meta — AI Systems</h3>
-      <p>Integrated Llama 3 into Messenger; storage schemas with SQLite, LangChain for model integration and tuning.</p>
+      <div class="timeline__body">
+        <h3>Software Engineer Intern, Meta — AI Systems</h3>
+        <p>Integrated Llama 3 into Messenger; storage schemas with SQLite, LangChain for model integration and tuning.</p>
+      </div>
     </li>
     <li class="timeline__item timeline__item--edu">
       <p class="timeline__date">Dec 2025</p>
-      <h3>B.A. in Computer Science, Columbia University</h3>
-      <p>Coursework: Applied Machine Learning · Distributed Systems · Operations Research.</p>
+      <div class="timeline__body">
+        <h3>B.A. in Computer Science, Columbia University</h3>
+        <p>Coursework: Applied Machine Learning · Distributed Systems · Operations Research.</p>
+      </div>
     </li>
   </ol>
 </section>

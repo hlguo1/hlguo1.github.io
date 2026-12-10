@@ -1,8 +1,8 @@
 ---
-layout: archive
+layout: wide
 title: "CV"
 permalink: /cv/
-author_profile: true
+author_profile: false
 hide_title: true
 description: "CV of Haolin Guo — Software Engineer at Meta AI (post-training), previously Columbia University B.A. Computer Science."
 redirect_from:
