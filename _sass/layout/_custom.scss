@@ -4,7 +4,8 @@
    ========================================================================== */
 
 /* ---------- Foundations ---------- */
-html { scroll-behavior: smooth; scroll-padding-top: calc(#{$masthead-height} + 16px); }
+html { scroll-behavior: smooth; scroll-padding-top: calc(#{$masthead-height} + 16px); overflow-x: clip; }
+body { overflow-x: clip; }
 
 body {
   background:
@@ -90,9 +91,10 @@ img { max-width: 100%; }
 .brand-text { display: inline-flex; flex-direction: column; line-height: 1.1; }
 .brand-tagline { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--global-text-color-light); }
 .masthead__menu-item--lg a { gap: 0; }
-.theme-toggle-btn {
+.greedy-nav button.theme-toggle-btn {
+  position: static; /* upstream .greedy-nav button is absolutely positioned for the menu toggle only */
   display: grid; place-items: center; width: 2.5rem; height: 2.5rem;
-  border-radius: 999px; border: 1px solid var(--global-border-color);
+  border-radius: 999px; border: 1px solid var(--global-dark-border-color);
   background: var(--global-surface-color); color: var(--global-text-color);
   cursor: pointer; font-size: 1rem; transition: transform 0.2s ease, background 0.2s ease;
   &:hover { transform: rotate(18deg) scale(1.06); }
@@ -143,7 +145,7 @@ img { max-width: 100%; }
 .author__name { font-size: 1.35rem; letter-spacing: -0.02em; }
 .author__bio { color: var(--global-text-color-light); line-height: 1.6; }
 .author__urls {
-  li { margin-bottom: 0.35rem; }
+  li { margin-bottom: 0.35rem; white-space: normal; }
   a {
     padding: 0.4rem 0.6rem; margin: -0.4rem -0.6rem; border-radius: 10px;
     &:hover { background: color-mix(in srgb, var(--global-base-color) 10%, transparent); text-decoration: none; }
@@ -262,7 +264,15 @@ img { max-width: 100%; }
 }
 
 /* ---------- Home page ---------- */
-.home-main { max-width: 1180px; }
+#main.home-main { max-width: 1180px; }
+/* Stock .page takes 10/12 columns with a 2/12 suffix — far too narrow for the hero. */
+.home-main .page.home-page {
+  width: 100% !important; float: none !important;
+  margin-left: 0 !important; margin-right: 0 !important;
+  padding-left: 0 !important; padding-right: 0 !important;
+}
+.hero__eyebrow { white-space: nowrap; }
+@include breakpoint(max-width $small) { .hero__eyebrow { white-space: normal; } }
 .home-content .page__content h2 { border-bottom: none; }
 .home-content h2::before { display: none; }
 
@@ -310,8 +320,8 @@ img { max-width: 100%; }
   border-radius: 999px; padding: 0.5rem 0.95rem; font-size: 0.8rem; font-weight: 700;
   box-shadow: $box-shadow; margin: 0;
   i { color: var(--global-link-color); }
-  &--a { left: -1.2rem; top: 2.2rem; }
-  &--b { right: -0.8rem; bottom: 4.5rem; }
+  &--a { left: -2.6rem; top: 14%; }
+  &--b { right: -2.2rem; bottom: 16%; }
 }
 @include breakpoint(max-width $medium) {
   .hero-chip--a { left: 0.4rem; } .hero-chip--b { right: 0.4rem; }

@@ -16,7 +16,7 @@ let determineComputedTheme = () => {
   if (themeSetting != "system") {
     return themeSetting;
   }
-  return (userPref && userPref("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 };
 
 // detect OS/browser preference
@@ -56,7 +56,7 @@ var toggleTheme = () => {
 // actually present on the page.
 import { plotlyDarkLayout, plotlyLightLayout } from './theme.js';
 let plotlyElements = document.querySelectorAll("pre>code.language-plotly");
-if (plotlyElements.length > 0) {
+if (plotlyElements.length > 0 && typeof Plotly !== "undefined") {
   document.addEventListener("readystatechange", () => {
     if (document.readyState === "complete") {
       plotlyElements.forEach((elem) => {
