@@ -14,9 +14,9 @@ title_separator          : "|"
 name                     : &name "Haolin Guo"
 tagline                  : "Reliable AI/ML Systems"
 description              : &description "Haolin Guo builds reliable AI/ML systems — verifiable post-training at Meta AI, measurement-grounded ML for science, and auditable AI for business."
-url                      : https://garyguo123456789.github.io
+url                      : https://hlguo1.github.io
 baseurl                  : ""
-repository               : "garyguo123456789/garyguo123456789.github.io"
+repository               : "hlguo1/hlguo1.github.io"
 
 # Site Author - The following control what appear as part of the author content on the side bar.
 #               If a field is blank the icon and link will not appear, otherwise it will be shown.
@@ -29,7 +29,7 @@ author:
   bio              : "I build reliable AI/ML systems — Meta AI post-training, AI for Science, auditable business AI."
   location         : "San Francisco Bay Area"
   employer         : "Meta Platforms, Inc."
-  uri              : "https://garyguo123456789.github.io"
+  uri              : "https://hlguo1.github.io"
   email            : "g.haolin@columbia.edu" 
 
   # Academic websites
