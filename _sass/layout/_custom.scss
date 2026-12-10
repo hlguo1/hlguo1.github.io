@@ -97,7 +97,12 @@ img { max-width: 100%; }
   cursor: pointer; font-size: 1rem; transition: transform 0.2s ease, background 0.2s ease;
   &:hover { transform: rotate(18deg) scale(1.06); }
 }
-.nav-toggle { display: none; } /* greedy-nav button restyled by upstream where needed */
+.nav-toggle {
+  /* greedy-nav shows/hides this via the .hidden class; never display:none it here */
+  top: 50%; transform: translateY(-50%);
+  border: 1px solid var(--global-border-color) !important; border-radius: 999px;
+  background: var(--global-surface-color) !important; width: 2.5rem; height: 2.5rem;
+}
 .scroll-progress { height: 3px; background: transparent; }
 .scroll-progress span {
   display: block; height: 100%; width: 0%;

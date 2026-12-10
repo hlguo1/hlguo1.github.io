@@ -190,6 +190,11 @@ exclude:
   - local
   - log
   - node_modules
+  - talkmap.py
+  - talkmap.ipynb
+  - talkmap_out.ipynb
+  - markdown_generator
+  - scripts
   - package.json*
   - Rakefile
   - README
