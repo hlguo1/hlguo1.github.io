@@ -6,8 +6,12 @@
 {% endif %}
 {% assign seo_url = seo_url | default: site.github.url %}
 
-{% if page.title %}
-  {% assign seo_title = page.title | append: " " | append: site.title_separator | append: " " | append: site.title %}
+{% if page.url == "/" %}
+  {% assign seo_title = site.name | append: " " | append: site.title_separator | append: " " | append: site.tagline %}
+{% elsif page.title and page.title != site.title and page.title != site.name %}
+  {% assign seo_title = page.title | append: " " | append: site.title_separator | append: " " | append: site.name %}
+{% elsif page.title %}
+  {% assign seo_title = page.title %}
 {% endif %}
 
 {% if seo_title %}
@@ -48,22 +52,17 @@
   <link rel="canonical" href="{{ page.url | prepend: seo_url | replace: "/index.html", "/" }}">
 {% endif %}
 
-{% if site.twitter.username %}
-  <meta name="twitter:site" content="@{{ site.twitter.username | replace: "@", "" }}">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{{ page.title | default: site.title | markdownify | strip_html | strip_newlines | escape_once }}">
   <meta name="twitter:description" content="{{ seo_description }}">
   <meta name="twitter:url" content="{{ canonical_url }}">
-
   {% if page.header.image %}
-    <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="{% if page.header.image contains "://" %}{{ page.header.image }}{% else %}{{ page.header.image | prepend: "/images/" | prepend: base_path }}{% endif %}">
-  {% else %}
-    <meta name="twitter:card" content="summary">
-    {% if site.og_image %}
-      <meta name="twitter:image" content="{{ site.og_image | prepend: "/images/" | prepend: base_path }}">
-    {% endif %}
+  {% elsif site.og_image %}
+    <meta name="twitter:image" content="{% if site.og_image contains '://' %}{{ site.og_image }}{% else %}{{ site.og_image | prepend: "/images/" | prepend: base_path }}{% endif %}">
   {% endif %}
-
+{% if site.twitter.username %}
+  <meta name="twitter:site" content="@{{ site.twitter.username | replace: "@", "" }}">
   {% if seo_author_twitter %}
     <meta name="twitter:creator" content="@{{ seo_author_twitter }}">
   {% endif %}
@@ -89,10 +88,18 @@
 {% if site.social %}
   <script type="application/ld+json">
     {
-      "@context" : "http://schema.org",
+      "@context" : "https://schema.org",
       "@type" : "{% if site.social.type %}{{ site.social.type }}{% else %}Person{% endif %}",
+      "@id" : {{ seo_url | append: "/#person" | jsonify }},
       "name" : "{{ site.social.name | default: site.name }}",
       "url" : {{ seo_url | jsonify }},
+      "image" : {{ "/images/photo1.jpg" | prepend: seo_url | jsonify }},
+      "jobTitle" : "Software Engineer, Meta AI",
+      "description" : {{ site.description | jsonify }},
+      "worksFor" : { "@type": "Organization", "name": "Meta Platforms, Inc.", "url": "https://www.meta.com/" },
+      "alumniOf" : { "@type": "CollegeOrUniversity", "name": "Columbia University", "url": "https://www.columbia.edu/" },
+      "address" : { "@type": "PostalAddress", "addressLocality": "Menlo Park", "addressRegion": "CA", "addressCountry": "US" },
+      "knowsAbout" : ["LLM post-training", "AI for Science", "Evaluation frameworks", "Materials informatics", "Energy systems"],
       "sameAs" : {{ site.social.links | jsonify }}
     }
   </script>
@@ -128,20 +135,14 @@
   <meta property="og:url" content="{{ page.url | prepend: seo_url | replace: "/index.html", "/" }}">
 {% endif %}
 
-{% if site.og_image %}
-  <script type="application/ld+json">
-    {
-      "@context": "http://schema.org",
-      "@type": "Organization",
-      "url": {{ seo_url | jsonify }},
-      "logo": {{ site.og_image | prepend: "/images/" | prepend: base_path | jsonify }}
-    }
-  </script>
-{% endif %}
-
 {% if page.header.image %}
   <meta property="og:image" content="{% if page.header.image contains "://" %}{{ page.header.image }}{% else %}{{ page.header.image | prepend: "/images/" | prepend: base_path }}{% endif %}">
 {% elsif page.header.overlay_image %}
   <meta property="og:image" content="{% if page.header.overlay_image contains "://" %}{{ page.header.overlay_image }}{% else %}{{ page.header.overlay_image | prepend: "/images/" | prepend: base_path }}{% endif %}">
+{% elsif site.og_image %}
+  <meta property="og:image" content="{% if site.og_image contains '://' %}{{ site.og_image }}{% else %}{{ site.og_image | prepend: "/images/" | prepend: base_path }}{% endif %}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ site.title }} — {{ site.tagline | default: site.description }}">
 {% endif %}
 <!-- end Open Graph protocol -->

@@ -1,56 +1,56 @@
 /* ==========================================================================
-    DEFAULT THEME - DARK VERSION
-    ========================================================================== */
+   DEFAULT THEME - DARK VERSION (Haolin Guo design system)
+   Deep ink-navy surfaces — not the washed-out grey of the stock template.
+   ========================================================================== */
+$primary-color              : #2dd4bf;
+$gray                       : #94a3b8;
+$dark-gray                  : #cbd5e1;
+$darker-gray                : #e2e8f0;
+$light-gray                 : #64748b;
+$lighter-gray               : #1e293b;
 
-/* Color codes used for the theme */
-$primary-color              : #0ea1c5;
-$gray                       : #7a8288;
-$dark-gray                  : mix(#000, $gray, 40%);
-$darker-gray                : mix(#000, $gray, 60%);
-$light-gray                 : mix(#fff, $gray, 50%);
+$background                 : #0a1120;
+$background-light           : #111c33;
+$background-lighter         : #16233d;
+$text                       : #e6edf7;
+$link                       : #5eead4;
+$link-dark                  : #99f6e4;
+$link-light                 : #67e8f9;
 
-$background                 : #474747;
-$background-light           : mix(#fff, $background, 80%);
-$background-lighter         : mix(#fff, $background, 90%);
-$text                       : #ffffff;
-$link                       : #0ea1c5;
-$link-dark                  : mix(#000, $link, 25%);
-$link-light                 : mix(#fff, $link, 25%);
+$danger-color               : #f87171;
+$info-color                 : #2dd4bf;
+$notice-color               : #94a3b8;
+$success-color              : #34d399;
+$warning-color              : #fbbf24;
 
-/* Color codes used for the site */
-$danger-color               : #ee5f5b;
-$info-color                 : #2f7f93;
-$notice-color               : #7a8288;
-$success-color              : #62c462;
-$warning-color              : #f89406;
-
-/* Other basic settings for the template */
-$border-radius              : 4px;
-$box-shadow                 : 0 1px 1px rgba(0, 0, 0, 0.125);
+$border-radius              : 12px;
+$box-shadow                 : 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.35);
 $global-transition          : all 0.2s ease-in-out;
-$masthead-height            : 70px;
+$masthead-height            : 68px;
 $navicon-width              : 28px;
 $navicon-height             : 4px;
-$sidebar-link-max-width     : 250px;
+$sidebar-link-max-width     : 300px;
 $sidebar-screen-min-width   : 1024px;
 
-/* Dark theme for the site */
 html[data-theme="dark"] {
     --global-base-color                 : #{$primary-color};
+    --global-accent-2               : #60a5fa;
+    --global-accent-gradient        : linear-gradient(135deg, #14b8a6 0%, #3b82f6 100%);
     --global-bg-color                   : #{$background};
-    --global-footer-bg-color            : #{$background};
-    --global-border-color               : #{$light-gray};
-    --global-dark-border-color          : #{$background-light};
-    --global-code-background-color      : #fafafa;
+    --global-surface-color          : #{$background-light};
+    --global-footer-bg-color            : #060b16;
+    --global-border-color               : #22314f;
+    --global-dark-border-color          : #2e4066;
+    --global-code-background-color      : #{$background-light};
     --global-code-text-color            : #{$darker-gray};
     --global-fig-caption-color          : #{$light-gray};
     --global-link-color                 : #{$link};
     --global-link-color-hover           : #{$link-dark};
-    --global-link-color-visited         : #{$link-light};
+    --global-link-color-visited         : #c4b5fd;
     --global-masthead-link-color        : #{$text};
     --global-masthead-link-color-hover  : #{$primary-color};
     --global-text-color                 : #{$text};
-    --global-text-color-light           : #f3f3f3;
+    --global-text-color-light           : #a5b4c8;
     --global-thead-color                : #{$background-lighter};
+    color-scheme: dark;
 }
-

@@ -7,10 +7,35 @@
 <link href="{% if site.atom_feed.path %}{{ site.atom_feed.path }}{% else %}{{ base_path }}/feed.xml{% endif %}" type="application/atom+xml" rel="alternate" title="{{ site.title }} Feed">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8fafc">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a1120">
+<meta name="color-scheme" content="light dark">
 
 <script>
   document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+  /* Set theme before first paint to avoid a flash of the wrong scheme. */
+  try {
+    var storedTheme = localStorage.getItem('theme');
+    var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if (storedTheme === 'dark' || (!storedTheme && prefersDark)) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    }
+  } catch (e) { /* private mode etc. — fall back to light */ }
 </script>
+
+<!-- Icons & PWA manifest (previously missing entirely) -->
+<link rel="icon" href="{{ base_path }}/images/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{{ base_path }}/images/favicon-32x32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="{{ base_path }}/images/apple-touch-icon-180x180.png">
+<link rel="manifest" href="{{ base_path }}/images/manifest.json">
+
+<!-- Fonts: Inter for UI/body, Fraunces for display accents. System fallbacks keep it fast offline. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <!-- For all browsers -->
 <link rel="stylesheet" href="{{ base_path }}/assets/css/main.css">
+
+<!-- Social preview image preload (sidebar avatar is the LCP candidate on article pages) -->
+<link rel="preload" as="image" href="{{ base_path }}/images/photo1.jpg" fetchpriority="high">

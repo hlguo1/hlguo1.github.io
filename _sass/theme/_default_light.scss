@@ -1,48 +1,48 @@
 /* ==========================================================================
-    DEFAULT THEME - LIGHT VERSION
-    ========================================================================== */
-/* Color codes used for the theme */
-$primary-color              : #2f7f93;
-$gray                       : #7a8288;
-$dark-gray                  : mix(#000, $gray, 40%);
-$darker-gray                : mix(#000, $gray, 60%);
-$light-gray                 : mix(#fff, $gray, 50%);
-$lighter-gray               : mix(#fff, $gray, 90%);
+   DEFAULT THEME - LIGHT VERSION (Haolin Guo design system)
+   Ink-navy + deep teal accent. Warm, precise, trustworthy.
+   ========================================================================== */
+$primary-color              : #0f766e;
+$gray                       : #64748b;
+$dark-gray                  : #1e293b;
+$darker-gray                : #0f172a;
+$light-gray                 : #94a3b8;
+$lighter-gray               : #e2e8f0;
 
-/* Color codes used for the site */
-$danger-color               : #ee5f5b;
-$info-color                 : #2f7f93;
-$notice-color               : #7a8288;
-$success-color              : #62c462;
-$warning-color              : #f89406;
+$danger-color               : #dc2626;
+$info-color                 : #0f766e;
+$notice-color               : #64748b;
+$success-color              : #059669;
+$warning-color              : #d97706;
 
-/* Other basic settings for the template */
-$border-radius              : 4px;
-$box-shadow                 : 0 1px 1px rgba(0, 0, 0, 0.125);
+$border-radius              : 12px;
+$box-shadow                 : 0 1px 2px rgba(15, 23, 42, 0.05), 0 8px 24px rgba(15, 23, 42, 0.06);
 $global-transition          : all 0.2s ease-in-out;
-$masthead-height            : 70px;
+$masthead-height            : 68px;
 $navicon-width              : 28px;
 $navicon-height             : 4px;
-$sidebar-link-max-width     : 250px;
+$sidebar-link-max-width     : 300px;
 $sidebar-screen-min-width   : 1024px;
 
-/* Default light theme for the site */
 :root {
     --global-base-color                 : #{$primary-color};
-    --global-bg-color                   : #fff;
-    --global-footer-bg-color            : #f2f3f3;
-    --global-border-color               : #{$lighter-gray};
-    --global-dark-border-color          : #bdc1c4;
-    --global-code-background-color      : #fafafa;
+    --global-accent-2               : #2563eb;
+    --global-accent-gradient        : linear-gradient(135deg, #0f766e 0%, #2563eb 100%);
+    --global-bg-color                   : #f8fafc;
+    --global-surface-color          : #ffffff;
+    --global-footer-bg-color            : #0f172a;
+    --global-border-color               : #e2e8f0;
+    --global-dark-border-color          : #cbd5e1;
+    --global-code-background-color      : #f1f5f9;
     --global-code-text-color            : #{$darker-gray};
-    --global-fig-caption-color          : mix(#fff,  #{$dark-gray}, 25%);
-    --global-link-color                 : #52adc8;
-    --global-link-color-hover           : mix(#000, #2f7f93, 25%);
-    --global-link-color-visited         : mix(#fff, #2f7f93, 25%);  
+    --global-fig-caption-color          : #64748b;
+    --global-link-color                 : #0f766e;
+    --global-link-color-hover           : #115e59;
+    --global-link-color-visited         : #5b21b6;
     --global-masthead-link-color        : #{$dark-gray};
-    --global-masthead-link-color-hover  : mix(#000, #{$gray}, 25%);    
-    --global-text-color                 : #{$dark-gray};
-    --global-text-color-light           : #{$light-gray};
-    --global-thead-color                : #{$lighter-gray};
+    --global-masthead-link-color-hover  : #{$primary-color};
+    --global-text-color                 : #1e293b;
+    --global-text-color-light           : #64748b;
+    --global-thead-color                : #f1f5f9;
+    color-scheme: light;
 }
-

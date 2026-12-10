@@ -9,27 +9,27 @@
 # Basic Site Settings
 locale                   : "en-US"
 site_theme               : "default" # The available themes options are "default", "air", "sunrise", "mint", "dirt" and "contrast"
-title                    : "Haolin Guo | Reliable AI/ML Systems"
-title_separator          : "-"
+title                    : "Haolin Guo"
+title_separator          : "|"
 name                     : &name "Haolin Guo"
-description              : &description "I build reliable AI/ML systems — verifiable post-training, measurement-grounded science, and auditable business AI."   # Update this with a general description of your site, this is the default if not overridden by a page
-url                      : https://hlguo1.github.io # The base hostname & protocol for your site e.g. "https://[your GitHub username].github.io",
-                                                           # or if you already have some other page hosted on GitHub then use "https://[your GitHub username].github.io/[Your Repo Name]"
-baseurl                  : "" # the subpath of your site, e.g. "/blog"
-repository               : "hlguo1/hlguo1.github.io"
+tagline                  : "Reliable AI/ML Systems"
+description              : &description "Haolin Guo builds reliable AI/ML systems — verifiable post-training at Meta AI, measurement-grounded ML for science, and auditable AI for business."
+url                      : https://garyguo123456789.github.io
+baseurl                  : ""
+repository               : "garyguo123456789/garyguo123456789.github.io"
 
 # Site Author - The following control what appear as part of the author content on the side bar.
 #               If a field is blank the icon and link will not appear, otherwise it will be shown.
 #               Additional customization can be done by editing /_includes/author-profile.html
 author:
   # Biographic information
-  avatar           : "photo1.png"
+  avatar           : "photo1.jpg"
   name             : "Haolin Guo"
   pronouns         : # example: "she/her"  
   bio              : "I build reliable AI/ML systems — Meta AI post-training, AI for Science, auditable business AI."
   location         : "San Francisco Bay Area"
   employer         : "Meta Platforms, Inc."
-  uri              : "https://hlguo1.github.io"
+  uri              : "https://garyguo123456789.github.io"
   email            : "g.haolin@columbia.edu" 
 
   # Academic websites
@@ -58,7 +58,7 @@ author:
 
   # Social media
   artstation       : # Username
-  bluesky          : "bsky.app" # Replace this with you Bluesky username
+  bluesky          : # unset: no verified handle configured
   facebook         : # Username
   flickr           : # Username
   foursquare       : # Username
@@ -67,7 +67,6 @@ author:
   keybase          : # Username
   instagram        : # Username
   lastfm           : # Username
-  linkedin         : "emery-guo-8a49b9176"
   mastodon         : # URL
   medium           : # URL
   pinterest        : # Username
@@ -93,7 +92,7 @@ publication_category:
     title: 'Conference Papers'
 
 # Site Settings
-teaser                   :  # filename of teaser fallback teaser image placed in /images/ for social media previews
+teaser                   : "og-image.png"
 breadcrumbs              : false # true, false (default)
 words_per_minute         : 160
 future                   : true
@@ -144,14 +143,17 @@ facebook:
   username               :
   app_id                 :
   publisher              :
-og_image                 :  # Social media default site image
-og_description           :  # Social media default site image description
+og_image                 : "og-image.png"
+og_description           : "Verifiable post-training at Meta AI, measurement-grounded ML for science, and auditable business AI — by Haolin Guo (Columbia University)."
 # For specifying social profiles
-# - https://developers.google.com/structured-data/customize/social-profiles
 social:
-  type                   : # Person or Organization (defaults to Person)
-  name                   : # If the user or organization name differs from the site's name
+  type                   : "Person"
+  name                   : "Haolin Guo"
   links: # An array of links to social media profiles
+    - "https://github.com/hlguo1"
+    - "https://www.linkedin.com/in/emery-guo-8a49b9176/"
+    - "https://scholar.google.com/citations?user=U6IoAjQAAAAJ&hl=en"
+    - "https://orcid.org/0000-0001-5704-3616"
 
 
 # Analytics
