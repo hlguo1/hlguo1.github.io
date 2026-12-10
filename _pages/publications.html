@@ -4,13 +4,33 @@ title: "Publications"
 permalink: /publications/
 author_profile: true
 hide_title: true
+description: "Publications by Haolin Guo — machine learning for materials, energy systems, laser processing, and manufacturing quality."
 ---
 
 {% if site.author.googlescholar %}
-<p>My scientific-discovery thread asks the reliability question in the physical world: can ML be trusted where measurement is everything? You can also find my articles on <a href="{{site.author.googlescholar}}">my Google Scholar profile</a>.</p>
+<p>My scientific-discovery thread asks the reliability question in the physical world: can ML be trusted where measurement is everything? You can also find these on <a href="{{site.author.googlescholar}}" target="_blank" rel="noopener noreferrer">my Google Scholar profile</a>.</p>
 {% endif %}
 
 {% include base_path %}
+
+<div class="pub-toolbar" role="search">
+  <label class="pub-search">
+    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+    <span class="sr-only">Search publications by title, venue, or author</span>
+    <input id="pub-search-input" type="search" placeholder="Search title, venue, author…" autocomplete="off">
+  </label>
+  <button type="button" class="pub-chip" data-pub-filter="all" aria-pressed="true">All</button>
+  {% if site.publication_category %}
+    {% for category in site.publication_category %}
+      <button type="button" class="pub-chip" data-pub-filter="{{ category[0] }}" aria-pressed="false">{{ category[1].title }}</button>
+    {% endfor %}
+  {% endif %}
+</div>
+<p class="pub-count" id="pub-count" role="status" aria-live="polite">Showing {{ site.publications.size }} of {{ site.publications.size }} publications</p>
+<div class="pub-empty" id="pub-empty">
+  <p><strong>No publications match that search.</strong><br>Try a different keyword, or clear the filter.</p>
+  <button type="button" class="btn btn--inverse" onclick="document.getElementById('pub-search-input').value='';document.querySelector('[data-pub-filter=all]').click();">Clear search</button>
+</div>
 
 <!-- New style rendering if publication categories are defined -->
 {% if site.publication_category %}
@@ -21,7 +41,7 @@ hide_title: true
         {% continue %}
       {% endif %}
       {% unless title_shown %}
-        <h2 class="pub-category-title">{{ category[1].title }}</h2><hr />
+        <h2 class="pub-category-title" data-pub-heading="{{ category[0] }}">{{ category[1].title }}</h2><hr />
         {% assign title_shown = true %}
       {% endunless %}
       {% include archive-single.html %}
@@ -32,6 +52,3 @@ hide_title: true
     {% include archive-single.html %}
   {% endfor %}
 {% endif %}
-
-
-

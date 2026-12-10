@@ -3,12 +3,19 @@ layout: archive
 title: "Portfolio"
 permalink: /portfolio/
 author_profile: true
+hide_title: true
+description: "Portfolio — Omni-One: auditable, deterministic-first AI for small e-commerce businesses, by Haolin Guo."
 ---
 
 {% include base_path %}
 
+<p>My open-source work applies the same reliability thesis as my Meta AI and science work — verifiable data, measured quality, auditable output — to businesses that cannot afford a wrong number.</p>
 
 {% for post in site.portfolio %}
   {% include archive-single.html %}
 {% endfor %}
 
+<div class="cv-actions" style="margin-top: 1.5rem;">
+  <a href="https://github.com/hlguo1/omni-one" class="btn" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> Omni-One on GitHub</a>
+  <a href="{{ base_path }}/" class="btn btn--inverse">Back to home</a>
+</div>

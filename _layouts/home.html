@@ -1,0 +1,18 @@
+---
+layout: default
+---
+
+{% include base_path %}
+
+<div id="main" class="home-main" role="main">
+  <article class="page home-page" itemscope itemtype="http://schema.org/Person">
+    <meta itemprop="name" content="{{ site.name }}">
+    <meta itemprop="jobTitle" content="Software Engineer at Meta AI">
+    <meta itemprop="description" content="{{ site.description }}">
+    <div class="page__inner-wrap">
+      <section class="page__content home-content" itemprop="text">
+        {{ content }}
+      </section>
+    </div>
+  </article>
+</div>

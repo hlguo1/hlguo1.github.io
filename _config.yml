@@ -10,7 +10,7 @@
 locale                   : "en-US"
 site_theme               : "default" # The available themes options are "default", "air", "sunrise", "mint", "dirt" and "contrast"
 title                    : "Haolin Guo"
-title_separator          : "|"
+title_separator          : "·"
 name                     : &name "Haolin Guo"
 tagline                  : "Reliable AI/ML Systems"
 description              : &description "Haolin Guo builds reliable AI/ML systems — verifiable post-training at Meta AI, measurement-grounded ML for science, and auditable AI for business."
