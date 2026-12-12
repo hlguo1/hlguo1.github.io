@@ -1,6 +1,6 @@
 ---
 title: "Omni-One — Reliable AI for Businesses That Cannot Afford Errors"
-excerpt: "Creator and maintainer. 82 stars, 10 forks. Every dollar cites file:line; hash-chained audit; no phantom tasks — the business thread of a reliability thesis.<br/><img src='/images/500x300.png'>"
+excerpt: "Creator and maintainer. 82 stars, 10 forks. Every dollar cites file:line; hash-chained audit; no phantom tasks — the business thread of a reliability thesis."
 collection: portfolio
 ---
 

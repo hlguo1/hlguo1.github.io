@@ -206,7 +206,7 @@ img { max-width: 100%; }
   flex: 1 1 260px; display: flex; align-items: center; gap: 0.5rem;
   background: var(--global-surface-color); border: 1px solid var(--global-border-color);
   border-radius: 999px; padding: 0.6rem 1rem;
-  input { border: 0; background: transparent; flex: 1; font: inherit; color: inherit; min-width: 0; &:focus { outline: none; } }
+  input { border: 0; background: transparent; flex: 1; font: inherit; color: inherit; min-width: 0; box-shadow: none; -webkit-appearance: none; appearance: none; &:focus { outline: none; } }
   &:focus-within { border-color: var(--global-base-color); box-shadow: 0 0 0 3px color-mix(in srgb, var(--global-base-color) 25%, transparent); }
 }
 .pub-chip {
@@ -430,7 +430,13 @@ img { max-width: 100%; }
 /* 404 */
 .not-found { text-align: center; padding: 3rem 1rem; }
 .not-found__code { font-family: $display-serif; font-size: clamp(4rem, 14vw, 8rem); line-height: 1; margin: 0; background: var(--global-accent-gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.not-found p { color: var(--global-text-color-light); }
+/* Beat .page__content p/h2 typography from the base theme (higher specificity) */
+.page__content .not-found__code { font-size: clamp(4rem, 14vw, 8rem); }
+.wide-content .not-found h2 { border-bottom: none; }
+
+/* Sitemap link lists */
+.sitemap-list { margin: 0 0 1.5rem; padding-left: 1.25rem; line-height: 1.9; }
+.sitemap-list a { font-weight: 600; }
 
 /* Print: clean CV */
 @media print {

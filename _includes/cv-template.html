@@ -123,7 +123,8 @@
   <div class="cv-section">
     <h2>Publications</h2>
     <ul class="cv-list">
-      {% for publication in cv.publications %}
+      {% assign cv_pubs = cv.publications | sort: 'releaseDate' | reverse %}
+      {% for publication in cv_pubs %}
       <li class="cv-item publication">
         <div class="cv-item-header">
           <div class="cv-item-title cv-publication-title">
