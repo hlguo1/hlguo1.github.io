@@ -9,16 +9,16 @@
       <li><a href="mailto:{{ site.author.email }}" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a></li>
       {% endif %}
       {% if site.author.github %}
-      <li><a href="https://github.com/{{ site.author.github }}" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a></li>
+      <li><a href="https://github.com/{{ site.author.github }}" target="_blank" rel="me noopener noreferrer" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a></li>
       {% endif %}
       {% if site.author.linkedin %}
-      <li><a href="https://www.linkedin.com/in/{{ site.author.linkedin }}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a></li>
+      <li><a href="https://www.linkedin.com/in/{{ site.author.linkedin }}" target="_blank" rel="me noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a></li>
       {% endif %}
       {% if site.author.googlescholar %}
-      <li><a href="{{ site.author.googlescholar }}" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar"><i class="ai ai-google-scholar" aria-hidden="true"></i></a></li>
+      <li><a href="{{ site.author.googlescholar }}" target="_blank" rel="me noopener noreferrer" aria-label="Google Scholar"><i class="ai ai-google-scholar" aria-hidden="true"></i></a></li>
       {% endif %}
       {% if site.author.orcid %}
-      <li><a href="{{ site.author.orcid }}" target="_blank" rel="noopener noreferrer" aria-label="ORCID"><i class="ai ai-orcid" aria-hidden="true"></i></a></li>
+      <li><a href="{{ site.author.orcid }}" target="_blank" rel="me noopener noreferrer" aria-label="ORCID"><i class="ai ai-orcid" aria-hidden="true"></i></a></li>
       {% endif %}
       {% if site.atom_feed.hide != true %}
       <li><a href="{% if site.atom_feed.path %}{{ site.atom_feed.path }}{% else %}{{ base_path }}/feed.xml{% endif %}" aria-label="RSS feed"><i class="fa fa-rss" aria-hidden="true"></i></a></li>
@@ -42,9 +42,9 @@
   <div class="site-footer__contact">
     <h2 class="site-footer__heading">Elsewhere</h2>
     <ul>
-      {% if site.author.googlescholar %}<li><a href="{{ site.author.googlescholar }}" target="_blank" rel="noopener noreferrer">Google Scholar</a></li>{% endif %}
-      {% if site.author.orcid %}<li><a href="{{ site.author.orcid }}" target="_blank" rel="noopener noreferrer">ORCID 0000-0001-5704-3616</a></li>{% endif %}
-      {% if site.author.github %}<li><a href="https://github.com/{{ site.author.github }}" target="_blank" rel="noopener noreferrer">GitHub — @{{ site.author.github }}</a></li>{% endif %}
+      {% if site.author.googlescholar %}<li><a href="{{ site.author.googlescholar }}" target="_blank" rel="me noopener noreferrer">Google Scholar</a></li>{% endif %}
+      {% if site.author.orcid %}<li><a href="{{ site.author.orcid }}" target="_blank" rel="me noopener noreferrer">ORCID 0000-0001-5704-3616</a></li>{% endif %}
+      {% if site.author.github %}<li><a href="https://github.com/{{ site.author.github }}" target="_blank" rel="me noopener noreferrer">GitHub — @{{ site.author.github }}</a></li>{% endif %}
       {% if site.author.email %}<li><a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a></li>{% endif %}
     </ul>
     <button type="button" id="back-to-top" class="back-to-top" aria-label="Back to top" title="Back to top">

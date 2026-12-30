@@ -164,10 +164,10 @@ redirect_from:
   <div class="cta-band__actions">
     <a class="btn btn--hero-primary" href="mailto:g.haolin@columbia.edu"><i class="fa-solid fa-envelope" aria-hidden="true"></i> g.haolin@columbia.edu</a>
     <ul class="profile-links" aria-label="Profiles">
-      <li><a href="https://scholar.google.com/citations?user=U6IoAjQAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar"><i class="ai ai-google-scholar" aria-hidden="true"></i></a></li>
-      <li><a href="https://orcid.org/0000-0001-5704-3616" target="_blank" rel="noopener noreferrer" aria-label="ORCID"><i class="ai ai-orcid" aria-hidden="true"></i></a></li>
-      <li><a href="https://github.com/hlguo1" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a></li>
-      <li><a href="https://www.linkedin.com/in/emery-guo-8a49b9176/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a></li>
+      <li><a href="https://scholar.google.com/citations?user=U6IoAjQAAAAJ&amp;hl=en" target="_blank" rel="me noopener noreferrer" aria-label="Google Scholar"><i class="ai ai-google-scholar" aria-hidden="true"></i></a></li>
+      <li><a href="https://orcid.org/0000-0001-5704-3616" target="_blank" rel="me noopener noreferrer" aria-label="ORCID"><i class="ai ai-orcid" aria-hidden="true"></i></a></li>
+      <li><a href="https://github.com/hlguo1" target="_blank" rel="me noopener noreferrer" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a></li>
+      <li><a href="https://www.linkedin.com/in/emery-guo-8a49b9176/" target="_blank" rel="me noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a></li>
     </ul>
   </div>
 </section>

@@ -105,6 +105,20 @@
   </script>
 {% endif %}
 
+{% if page.url == "/" %}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "@id": {{ seo_url | append: "/#website" | jsonify }},
+      "name": {{ site.title | jsonify }},
+      "url": {{ seo_url | append: "/" | jsonify }},
+      "description": {{ site.description | jsonify }},
+      "author": { "@id": {{ seo_url | append: "/#person" | jsonify }} }
+    }
+  </script>
+{% endif %}
+
 {% if site.google_site_verification %}
   <meta name="google-site-verification" content="{{ site.google_site_verification }}" />
 {% endif %}
@@ -117,6 +131,17 @@
 {% if site.yandex_site_verification %}
   <meta name="yandex-verification" content="{{ site.yandex_site_verification }}">
 {% endif %}
+{% if page.collection == "publications" %}
+  <meta name="citation_title" content="{{ page.title | markdownify | strip_html | strip_newlines | escape_once }}">
+  {% if page.date %}<meta name="citation_publication_date" content="{{ page.date | date: '%Y/%m/%d' }}">{% endif %}
+  {% if page.venue %}<meta name="citation_journal_title" content="{{ page.venue | strip_html | escape_once }}">{% endif %}
+  {% if page.authors %}
+    {% for citation_author in page.authors %}
+  <meta name="citation_author" content="{{ citation_author | escape_once }}">
+    {% endfor %}
+  {% endif %}
+  {% if page.paperurl and page.paperurl contains '.pdf' %}<meta name="citation_pdf_url" content="{{ page.paperurl }}">{% endif %}
+{% endif %}
 <!-- end SEO -->
 
 <!-- Open Graph protocol data (https://ogp.me/), used by social media -->
@@ -125,11 +150,13 @@
 <meta property="og:title" content="{{ page.title | default: site.title | markdownify | strip_html | strip_newlines | escape_once }}">
 {% if page.date %}
   <meta property="og:type" content="article">
+{% else %}
+  <meta property="og:type" content="website">
 {% endif %}
 {% if page.excerpt %}
-  <meta property="og:description" name="description" content="{{ seo_description }}">
+  <meta property="og:description" content="{{ seo_description }}">
 {% elsif site.og_description %}
-  <meta property="og:description" name="description" content="{{ site.og_description }}">
+  <meta property="og:description" content="{{ site.og_description }}">
 {% endif %}
 {% if seo_url %}
   <meta property="og:url" content="{{ page.url | prepend: seo_url | replace: "/index.html", "/" }}">
